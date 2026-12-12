@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Blend Studio · Barbería</title>
+<meta name="claude:search" content="Web de Blend Studio, una barbería nueva dirigida por los barberos Belmar y Jorge. Se puede reservar cita eligiendo barbero, día (viernes o sábado) y hora entre las 17:00 y las 20:00. Diseño oscuro y elegante en negro y dorado, con logo propio e historia del negocio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--bg2:#161616;--line:#2a2a2a;--gold:#c9a55c;--gold2:#e2c98c;--cream:#f4efe6;--mut:#a39d92;--serif:'Playfair Display',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;height:auto}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:20px;letter-spacing:.04em}
+.brand svg{width:44px;height:44px}
+.btn{display:inline-block;background:var(--gold);color:#111;font-weight:600;padding:13px 26px;border-radius:999px;border:0;font:600 15px var(--sans);cursor:pointer;transition:.2s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn[disabled]{opacity:.35;cursor:not-allowed;transform:none}
+.hero{text-align:center;padding:72px 0 88px;background:radial-gradient(ellipse at 50% 0,rgba(201,165,92,.14),transparent 60%)}
+.hero .logo{width:132px;height:132px;margin-bottom:22px}
+.eyebrow{color:var(--gold);letter-spacing:.32em;text-transform:uppercase;font-size:12px;font-weight:500}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,8vw,78px);line-height:1.05;margin:14px 0 18px}
+h1 em{font-style:italic;color:var(--gold)}
+.hero p{max-width:560px;margin:0 auto 32px;color:var(--mut);font-size:18px}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:80px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-size:clamp(30px,5vw,44px);margin:10px 0 18px;line-height:1.15}
+.story{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.story p{color:#cfc9bd;margin:0 0 16px}
+.quote{border-left:2px solid var(--gold);padding:6px 0 6px 22px;font-family:var(--serif);font-size:22px;font-style:italic;color:var(--gold2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:30px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-family:var(--serif);margin:0 0 6px;font-size:20px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:30px}
+.pro{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:30px;text-align:center}
+.av{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-family:var(--serif);font-size:34px;color:var(--gold);border:1px solid var(--gold);background:radial-gradient(circle,#222,#111)}
+.pro h3{font-family:var(--serif);margin:0;font-size:24px}
+.pro span{color:var(--gold);font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+.pro p{color:var(--mut);margin:12px 0 0;font-size:15px}
+.book{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px;margin-top:30px}
+.step{margin-bottom:26px}
+.step>label,.lab{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{background:transparent;color:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font:500 15px var(--sans);cursor:pointer;transition:.15s;text-transform:capitalize}
+.opt:hover:not([disabled]){border-color:var(--gold)}
+.opt.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.opt[disabled]{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input{width:100%;background:#0d0d0d;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--cream);font:400 15px var(--sans)}
+input:focus{outline:none;border-color:var(--gold)}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+.ticket{text-align:center;padding:10px 0}
+.ticket .ok{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;font-size:32px;margin:0 auto 16px}
+.ticket dl{display:inline-grid;grid-template-columns:auto auto;gap:8px 22px;text-align:left;margin:18px 0 24px}
+.ticket dt{color:var(--mut)}
+.ticket dd{margin:0;font-weight:600;text-transform:capitalize}
+.hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:26px}
+footer{padding:44px 0;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer .brand{justify-content:center;margin-bottom:12px;color:var(--cream)}
+@media(max-width:760px){.story{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.book{padding:22px}.hero{padding:48px 0 64px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="47" fill="none" stroke="#c9a55c" stroke-width="2"/>
+  <circle cx="50" cy="50" r="42" fill="none" stroke="#c9a55c" stroke-width=".6" opacity=".6"/>
+  <circle cx="39" cy="46" r="17" fill="none" stroke="#c9a55c" stroke-width="3"/>
+  <circle cx="61" cy="46" r="17" fill="none" stroke="#f4efe6" stroke-width="3"/>
+  <path d="M30 76h40" stroke="#c9a55c" stroke-width="2" stroke-linecap="round"/>
+  <path d="M38 82h24" stroke="#f4efe6" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+ </symbol>
+</svg>
+
+<header class="wrap">
+ <nav>
+  <a class="brand" href="#inicio"><svg><use href="#logo"/></svg>BLEND STUDIO</a>
+  <a class="btn ghost" href="#reservar">Reservar</a>
+ </nav>
+</header>
+
+<main id="inicio">
+ <div class="hero">
+  <div class="wrap">
+   <svg class="logo" role="img" aria-label="Logo de Blend Studio"><use href="#logo"/></svg>
+   <div class="eyebrow">Barbería · Cortes · Barba</div>
+   <h1>Nuevos en esto.<br><em>Enteros</em> en cada corte.</h1>
+   <p>Somos Belmar y Jorge, dos barberos que empiezan su camino y ponen todo su cuidado en cada cliente.</p>
+   <div class="row"><a class="btn" href="#reservar">Reservar mi cita</a><a class="btn ghost" href="#historia">Nuestra historia</a></div>
+  </div>
+ </div>
+
+ <section id="historia">
+  <div class="wrap story">
+   <div>
+    <div class="eyebrow">Nuestra historia</div>
+    <h2>No venimos de una cadena. Venimos con ganas.</h2>
+    <p>Blend Studio nace de dos barberos que decidieron empezar de cero, sin atajos y sin fingir que llevamos treinta años. Estamos aprendiendo, mejorando y creciendo, y lo hacemos contigo delante del espejo.</p>
+    <p>El nombre lo dice todo: un buen degradado es un <em>blend</em>, una transición limpia entre dos puntos. Es lo que buscamos en cada corte, y también lo que somos: dos estilos, dos manos, un mismo estudio.</p>
+    <p>Por eso con nosotros no eres un número. Dedicamos tiempo a escuchar qué quieres, a proponerte lo que mejor te sienta y a no soltar la tijera hasta que te veas bien.</p>
+   </div>
+   <div class="quote">“Los grandes empezaron con una silla, unas tijeras y muchas ganas. Nosotros también.”</div>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <div class="eyebrow">Lo que hacemos</div>
+   <h2>Hecho con calma y con detalle</h2>
+   <div class="cards">
+    <div class="card"><h3>Corte clásico y moderno</h3><p>Desde un corte limpio de siempre hasta la tendencia del momento.</p></div>
+    <div class="card"><h3>Degradados</h3><p>Transiciones suaves y bien rematadas, nuestra especialidad.</p></div>
+    <div class="card"><h3>Barba y perfilado</h3><p>Líneas definidas y una barba cuidada de principio a fin.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="equipo">
+  <div class="wrap">
+   <div class="eyebrow">El equipo</div>
+   <h2>Dos barberos, un mismo estudio</h2>
+   <div class="team">
+    <div class="pro"><div class="av">B</div><h3>Belmar</h3><span>Barbero</span><p>Cuidadoso con el detalle y siempre atento a lo que realmente quieres.</p></div>
+    <div class="pro"><div class="av">J</div><h3>Jorge</h3><span>Barbero</span><p>Le gusta probar, aprender y dejar cada corte mejor que el anterior.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="reservar">
+  <div class="wrap">
+   <div class="eyebrow">Reserva online</div>
+   <h2>Elige barbero, día y hora</h2>
+   <div class="hours">
+    <div class="card"><h3>Viernes</h3><p>de 17:00 a 20:00</p></div>
+    <div class="card"><h3>Sábados</h3><p>de 17:00 a 20:00</p></div>
+   </div>
+   <div class="book" id="book"></div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="brand"><svg width="36" height="36"><use href="#logo"/></svg>BLEND STUDIO</div>
+  <div>Viernes y sábados · 17:00 – 20:00</div>
+  <div style="margin-top:6px">© 2026 Blend Studio · Belmar y Jorge</div>
+ </div>
+</footer>
+
+<script>
+(function(){
+  var WA = {Belmar:"34644951288",Jorge:"34680949127"};
+  var BARBERS = ["Belmar","Jorge"];
+  var TIMES = ["17:00","17:30","18:00","18:30","19:00","19:30"];
+  var KEY = "bs_reservas";
+  var st = {barber:null,date:null,time:null,done:null};
+  var box = document.getElementById("book");
+
+  function pad(n){return (n<10?"0":"")+n}
+  function key(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+  function nice(k){var p=k.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);return d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}
+  function dates(){
+    var out=[],d=new Date();d.setHours(0,0,0,0);
+    for(var i=0;i<28;i++){var x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()===5||x.getDay()===6)out.push(key(x))}
+    return out;
+  }
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function taken(date,time,barber){return load().indexOf(date+"|"+time+"|"+barber)>-1}
+  function past(date,time){
+    var now=new Date();if(date!==key(now))return false;
+    var h=time.split(":");return (+h[0]*60+ +h[1])<=now.getHours()*60+now.getMinutes();
+  }
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+  function group(label,items,sel,onPick,dis){
+    var s=el("div","step"),l=el("label",null,label),o=el("div","opts");
+    items.forEach(function(it){
+      var b=el("button","opt"+(sel===it.v?" on":""),it.t);b.type="button";
+      if(dis&&dis(it.v))b.disabled=true;
+      b.onclick=function(){onPick(it.v)};o.appendChild(b);
+    });
+    s.appendChild(l);s.appendChild(o);return s;
+  }
+
+  function render(){
+    box.textContent="";
+    if(st.done){return ticket()}
+    box.appendChild(group("1 · Barbero",BARBERS.map(function(b){return{v:b,t:b}}),st.barber,function(v){st.barber=v;st.time=null;render()}));
+    box.appendChild(group("2 · Día",dates().map(function(d){return{v:d,t:nice(d)}}),st.date,function(v){st.date=v;st.time=null;render()}));
+    if(st.date&&st.barber){
+      box.appendChild(group("3 · Hora",TIMES.map(function(t){return{v:t,t:t}}),st.time,function(v){st.time=v;render()},function(t){return taken(st.date,t,st.barber)||past(st.date,t)}));
+    }else{
+      var h=el("div","step");h.appendChild(el("label",null,"3 · Hora"));h.appendChild(el("div","note","Elige primero barbero y día para ver las horas libres."));box.appendChild(h);
+    }
+    var f=el("div","step");f.appendChild(el("label",null,"4 · Tus datos"));
+    var g=el("div","fields");
+    var n=el("input");n.placeholder="Tu nombre";n.id="nm";n.autocomplete="name";
+    var p=el("input");p.placeholder="Teléfono";p.id="tl";p.type="tel";p.autocomplete="tel";
+    g.appendChild(n);g.appendChild(p);f.appendChild(g);box.appendChild(f);
+    var b=el("button","btn","Confirmar reserva");b.type="button";
+    b.onclick=function(){
+      var nm=n.value.trim(),tl=p.value.trim();
+      if(!st.barber||!st.date||!st.time){return msg("Elige barbero, día y hora.")}
+      if(nm.length<2){n.focus();return msg("Escribe tu nombre.")}
+      if(tl.replace(/\D/g,"").length<9){p.focus();return msg("Escribe un teléfono válido.")}
+      var a=load();a.push(st.date+"|"+st.time+"|"+st.barber);save(a);
+      st.done={barber:st.barber,date:st.date,time:st.time,name:nm,phone:tl};render();
+    };
+    box.appendChild(b);
+    var m=el("div","note");m.id="msg";box.appendChild(m);
+  }
+  function msg(t){var m=document.getElementById("msg");if(m){m.style.color="#e2c98c";m.textContent=t}}
+
+  function ticket(){
+    var d=st.done,t=el("div","ticket");
+    t.appendChild(el("div","ok","✓"));
+    t.appendChild(el("h2",null,"¡Reserva lista, "+d.name+"!"));
+    t.appendChild(el("div","note","Pulsa el botón de WhatsApp para enviarnos la cita y quedará confirmada."));
+    var dl=el("dl");
+    [["Barbero",d.barber],["Día",nice(d.date)],["Hora",d.time],["Teléfono",d.phone]].forEach(function(r){dl.appendChild(el("dt",null,r[0]));dl.appendChild(el("dd",null,r[1]))});
+    t.appendChild(dl);
+    var txt="Hola, soy "+d.name+". Quiero reservar con "+d.barber+" el "+nice(d.date)+" a las "+d.time+". Mi teléfono: "+d.phone+".";
+    var row=el("div","opts");row.style.justifyContent="center";
+    var other=d.barber==="Belmar"?"Jorge":"Belmar";
+    var w=el("a","btn","Enviar a "+d.barber+" por WhatsApp");w.href="https://wa.me/"+WA[d.barber]+"?text="+encodeURIComponent(txt);w.target="_blank";w.rel="noopener";row.appendChild(w);
+    var w2=el("a","btn ghost","Avisar también a "+other);w2.href="https://wa.me/"+WA[other]+"?text="+encodeURIComponent(txt);w2.target="_blank";w2.rel="noopener";row.appendChild(w2);
+    var c=el("button","btn ghost","Copiar resumen");c.type="button";
+    c.onclick=function(){try{navigator.clipboard.writeText(txt).then(function(){c.textContent="¡Copiado!"})}catch(e){c.textContent="No se pudo copiar"}};
+    var nw=el("button","btn ghost","Nueva reserva");nw.type="button";
+    nw.onclick=function(){st={barber:null,date:null,time:null,done:null};render()};
+    row.appendChild(c);row.appendChild(nw);t.appendChild(row);box.appendChild(t);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
